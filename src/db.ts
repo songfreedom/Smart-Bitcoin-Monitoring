@@ -22,6 +22,7 @@ db.exec(`
     temperature REAL,
     fan_speed INTEGER,
     hardware_errors INTEGER,
+    details TEXT,
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY(device_ip) REFERENCES devices(ip)
   );
@@ -49,14 +50,15 @@ db.exec(`
 `);
 
 // Add columns if they don't exist (for existing databases)
-try { db.exec('ALTER TABLE settings ADD COLUMN enable_telegram INTEGER DEFAULT 0;'); } catch (e) {}
-try { db.exec('ALTER TABLE settings ADD COLUMN telegram_bot_token TEXT;'); } catch (e) {}
-try { db.exec('ALTER TABLE settings ADD COLUMN telegram_chat_id TEXT;'); } catch (e) {}
-try { db.exec('ALTER TABLE settings ADD COLUMN enable_email INTEGER DEFAULT 0;'); } catch (e) {}
-try { db.exec('ALTER TABLE settings ADD COLUMN smtp_host TEXT;'); } catch (e) {}
-try { db.exec('ALTER TABLE settings ADD COLUMN smtp_port INTEGER;'); } catch (e) {}
-try { db.exec('ALTER TABLE settings ADD COLUMN smtp_user TEXT;'); } catch (e) {}
-try { db.exec('ALTER TABLE settings ADD COLUMN smtp_pass TEXT;'); } catch (e) {}
-try { db.exec('ALTER TABLE settings ADD COLUMN email_to TEXT;'); } catch (e) {}
+try { db.exec('ALTER TABLE device_logs ADD COLUMN details TEXT;'); } catch (e) { }
+try { db.exec('ALTER TABLE settings ADD COLUMN enable_telegram INTEGER DEFAULT 0;'); } catch (e) { }
+try { db.exec('ALTER TABLE settings ADD COLUMN telegram_bot_token TEXT;'); } catch (e) { }
+try { db.exec('ALTER TABLE settings ADD COLUMN telegram_chat_id TEXT;'); } catch (e) { }
+try { db.exec('ALTER TABLE settings ADD COLUMN enable_email INTEGER DEFAULT 0;'); } catch (e) { }
+try { db.exec('ALTER TABLE settings ADD COLUMN smtp_host TEXT;'); } catch (e) { }
+try { db.exec('ALTER TABLE settings ADD COLUMN smtp_port INTEGER;'); } catch (e) { }
+try { db.exec('ALTER TABLE settings ADD COLUMN smtp_user TEXT;'); } catch (e) { }
+try { db.exec('ALTER TABLE settings ADD COLUMN smtp_pass TEXT;'); } catch (e) { }
+try { db.exec('ALTER TABLE settings ADD COLUMN email_to TEXT;'); } catch (e) { }
 
 export default db;

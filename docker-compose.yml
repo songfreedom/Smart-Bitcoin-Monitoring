@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  miner-dashboard:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: miner-dashboard:latest
+    container_name: miner-dashboard
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persist the SQLite database outside the container
+      - ./miners.db:/app/miners.db
+      # Optional: To persist settings/logs if they are saved elsewhere
+    environment:
+      - NODE_ENV=production
+      # - GEMINI_API_KEY=your_api_key_here # Add your key from .env
